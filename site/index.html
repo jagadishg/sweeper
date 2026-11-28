@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweeper: see what's filling your Mac</title>
+  <meta name="description" content="Sweeper is a free, open-source macOS app that maps your disk, finds caches and build leftovers, and moves what you pick to the Trash.">
+  <meta property="og:title" content="Sweeper">
+  <meta property="og:description" content="Map your disk, find caches and build leftovers, and reclaim space safely. Free and open source for macOS.">
+  <meta property="og:image" content="https://jagadishg.github.io/sweeper/icon.png">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">Sweeper</a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="https://github.com/jagadishg/sweeper">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>See what’s filling your Mac.</h1>
+        <p class="lede">Sweeper maps your disk, finds caches and build leftovers, and moves what you choose to the Trash. Free and open source.</p>
+        <div class="command" data-copy="brew install --cask jagadishg/tap/sweeper">
+          <code><span class="prompt">$</span> brew install --cask jagadishg/tap/sweeper</code>
+          <button type="button" class="copy">Copy</button>
+        </div>
+        <p class="alt">Or <a href="https://github.com/jagadishg/sweeper/releases/latest">download the app</a>. Requires macOS 14 Sonoma or later.</p>
+      </div>
+
+      <figure class="map" aria-label="Interactive disk map of a sample home folder">
+        <svg id="sunburst" viewBox="-300 -300 600 600" role="img" aria-labelledby="map-title">
+          <title id="map-title">Disk map of a sample home folder</title>
+        </svg>
+        <div class="hub" aria-live="polite">
+          <span class="hub-name">Home</span>
+          <span class="hub-size">412 GB</span>
+          <button type="button" class="hub-up" hidden>Back up</button>
+        </div>
+        <figcaption>This is a sample folder. Hover a slice to see its size, click one to open it.</figcaption>
+      </figure>
+    </section>
+
+    <section class="found">
+      <div class="section-head">
+        <h2>72 GB of junk on one developer’s Mac</h2>
+        <p>That’s what Sweeper found on the laptop it was built on. Each category is sorted by size, and you choose what goes.</p>
+      </div>
+      <ul class="bars">
+        <li style="--v:23.27; --c:var(--violet)"><span class="name">Package manager caches</span><span class="what">Homebrew, npm, pnpm, Yarn, pip, Gradle, CocoaPods</span><span class="size">23.3 GB</span></li>
+        <li style="--v:17.15; --c:var(--teal)"><span class="name">node_modules folders</span><span class="what">Dependencies your package manager can reinstall</span><span class="size">17.2 GB</span></li>
+        <li style="--v:12.27; --c:var(--blue)"><span class="name">Device support files</span><span class="what">Debug symbols Xcode copies from your iPhone</span><span class="size">12.3 GB</span></li>
+        <li style="--v:12.15; --c:var(--pink)"><span class="name">App caches</span><span class="what">Data apps rebuild on demand</span><span class="size">12.2 GB</span></li>
+        <li style="--v:7.23; --c:var(--blue)"><span class="name">Xcode DerivedData</span><span class="what">Build products and indexes</span><span class="size">7.2 GB</span></li>
+        <li style="--v:0.55; --c:var(--pink)"><span class="name">Logs</span><span class="what">Diagnostic logs written by apps</span><span class="size">554 MB</span></li>
+      </ul>
+      <p class="note">Sweeper also finds large files you haven’t opened in months, unavailable simulators, old Xcode archives and whatever is sitting in the Trash.</p>
+    </section>
+
+    <section class="careful">
+      <h2>Careful with your files</h2>
+      <dl>
+        <div>
+          <dt>Everything goes to the Trash</dt>
+          <dd>Sweeper never deletes outright. Change your mind and you can put things back from the Trash. Emptying it is a separate step that asks first.</dd>
+        </div>
+        <div>
+          <dt>You review before anything moves</dt>
+          <dd>Every cleanup shows exactly what will move and how much space it frees. Riskier categories, like node_modules and archives, start unchecked.</dd>
+        </div>
+        <div>
+          <dt>System folders are off-limits</dt>
+          <dd>macOS system folders, apps, iCloud Drive, Mail and Photos libraries are blocked in code. Sweeper won’t offer to remove them.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="install" id="install">
+      <h2>Install Sweeper</h2>
+      <div class="install-grid">
+        <div>
+          <h3>With Homebrew</h3>
+          <div class="command" data-copy="brew install --cask jagadishg/tap/sweeper">
+            <code><span class="prompt">$</span> brew install --cask jagadishg/tap/sweeper</code>
+            <button type="button" class="copy">Copy</button>
+          </div>
+          <p>Update later with <code class="inline">brew upgrade --cask sweeper</code>.</p>
+        </div>
+        <div>
+          <h3>Manually</h3>
+          <p>Download the zip from <a href="https://github.com/jagadishg/sweeper/releases/latest">the latest release</a>, unzip it and drag Sweeper to Applications. The app isn’t notarized yet, so right-click it and choose Open the first time.</p>
+        </div>
+        <div>
+          <h3>Full Disk Access</h3>
+          <p>To measure protected folders, turn on Sweeper in System Settings › Privacy &amp; Security › Full Disk Access. Sweeper shows a shortcut when access is missing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sweeper is MIT licensed. The source, issues and releases are on <a href="https://github.com/jagadishg/sweeper">GitHub</a>.</p>
+  </footer>
+
+  <script src="sunburst.js"></script>
+</body>
+</html>

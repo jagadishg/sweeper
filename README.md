@@ -2,6 +2,8 @@
 
 # Sweeper
 
+[jagadishg.github.io/sweeper](https://jagadishg.github.io/sweeper/)
+
 A native macOS app to see what's eating your disk and reclaim space safely.
 
 - **Disk map** – scan any folder or volume, drill down with a sunburst chart and a sorted size list.
