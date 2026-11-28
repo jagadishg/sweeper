@@ -6,8 +6,8 @@ cd "$(dirname "$0")/.."
 VERSION="${VERSION:-0.1.0}"
 APP="build/Sweeper.app"
 
-swift build -c release --product Sweeper
-BIN="$(swift build -c release --show-bin-path)/Sweeper"
+swift build -c release --product Sweeper --arch arm64 --arch x86_64
+BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Sweeper"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
