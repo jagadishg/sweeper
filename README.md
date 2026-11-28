@@ -28,7 +28,15 @@ brew install --cask jagadishg/tap/sweeper
 
 Or download the latest `Sweeper-vX.Y.Z.zip` from [Releases](../../releases), unzip it and move `Sweeper.app` to `/Applications`.
 
-Release builds are ad-hoc signed, not notarized. The Homebrew cask clears the quarantine flag for you; for a manual download, either right-click the app and choose **Open**, or run:
+Release builds are ad-hoc signed, not notarized. The Homebrew cask clears the quarantine flag for you, so it opens normally.
+
+For a manual download, macOS blocks the first launch. On macOS 15 Sequoia and later, right-click → Open no longer works around this. Instead:
+
+1. Open Sweeper once and dismiss the warning.
+2. Go to **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the Sweeper message.
+3. Confirm with your password, then open Sweeper again.
+
+Or clear the quarantine flag yourself:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Sweeper.app
