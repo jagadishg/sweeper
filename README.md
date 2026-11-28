@@ -11,9 +11,14 @@ A native macOS app to see what's eating your disk and reclaim space safely.
 - **Large & old files** – find big files or ones you haven't opened in months.
 
 > [!WARNING]
-> This is a personal experiment, not production tested. Review what it picks before you clean anything.
+> Sweeper is an early experiment and has not been widely tested. To avoid losing anything you care about:
+>
+> - Keep a current Time Machine backup before you clean.
+> - Review every selected item. Expand each category, and use Reveal in Finder if a name is unfamiliar.
+> - Cleaned items move to the Trash. Leave them there until you have confirmed your apps and projects still work, then empty it.
+> - Two actions are permanent: Empty Trash, and removing unavailable Xcode simulators.
 
-Everything goes to the Trash (never deleted outright), every action has a review step, and system locations are on a hard denylist.
+Cleaned items go to the Trash rather than being deleted outright, every action has a review step, and system locations are on a hard denylist.
 
 ## Install
 
