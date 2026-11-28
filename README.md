@@ -10,6 +10,9 @@ A native macOS app to see what's eating your disk and reclaim space safely.
 - **Junk cleanup** – caches, logs, Xcode DerivedData/Archives/DeviceSupport, unavailable simulators, npm/Gradle/pip/Homebrew/CocoaPods caches, stray `node_modules`, Trash.
 - **Large & old files** – find big files or ones you haven't opened in months.
 
+> [!WARNING]
+> This is a personal experiment, not production tested. Review what it picks before you clean anything.
+
 Everything goes to the Trash (never deleted outright), every action has a review step, and system locations are on a hard denylist.
 
 ## Install

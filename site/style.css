@@ -79,6 +79,16 @@ h1 {
   margin: 0 0 2rem;
 }
 .alt { color: var(--ink-soft); margin: 1rem 0 0; font-size: 0.98rem; }
+.disclaimer {
+  max-width: var(--measure);
+  margin: 1.25rem 0 0;
+  padding: 0.7rem 1rem;
+  border-left: 4px solid var(--pink);
+  background: var(--paper-deep);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
 
 .command {
   display: flex;
