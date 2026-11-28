@@ -1,3 +1,5 @@
+<p align="center"><img src="Resources/AppIcon.png" width="128" alt="Sweeper icon"></p>
+
 # Sweeper
 
 A native macOS app to see what's eating your disk and reclaim space safely.
@@ -7,6 +9,16 @@ A native macOS app to see what's eating your disk and reclaim space safely.
 - **Large & old files** – find big files or ones you haven't opened in months.
 
 Everything goes to the Trash (never deleted outright), every action has a review step, and system locations are on a hard denylist.
+
+## Install
+
+Download the latest `Sweeper-vX.Y.Z.zip` from [Releases](../../releases), unzip it and move `Sweeper.app` to `/Applications`.
+
+Release builds are ad-hoc signed, not notarized, so the first launch is blocked by Gatekeeper. Either right-click the app and choose **Open**, or run:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Sweeper.app
+```
 
 ## Requirements
 
@@ -22,6 +34,20 @@ open build/Sweeper.app
 ```
 
 For a quick dev loop: `swift run Sweeper`.
+
+The app icon is drawn in code. To regenerate `Resources/AppIcon.icns`:
+
+```bash
+swift scripts/make-icon.swift
+```
+
+## Releasing
+
+Push a version tag and the Release workflow tests, bundles and publishes a zip to GitHub Releases:
+
+```bash
+git tag v0.1.0 && git push origin v0.1.0
+```
 
 ## Full Disk Access
 
