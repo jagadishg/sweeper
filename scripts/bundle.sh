@@ -20,7 +20,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <dict>
     <key>CFBundleName</key><string>Sweeper</string>
     <key>CFBundleDisplayName</key><string>Sweeper</string>
-    <key>CFBundleIdentifier</key><string>io.github.sweeper</string>
+    <key>CFBundleIdentifier</key><string>io.github.jagadishg.sweeper</string>
     <key>CFBundleExecutable</key><string>Sweeper</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>${VERSION}</string>

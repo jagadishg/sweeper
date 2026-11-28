@@ -12,9 +12,13 @@ Everything goes to the Trash (never deleted outright), every action has a review
 
 ## Install
 
-Download the latest `Sweeper-vX.Y.Z.zip` from [Releases](../../releases), unzip it and move `Sweeper.app` to `/Applications`.
+```bash
+brew install --cask jagadishg/tap/sweeper
+```
 
-Release builds are ad-hoc signed, not notarized, so the first launch is blocked by Gatekeeper. Either right-click the app and choose **Open**, or run:
+Or download the latest `Sweeper-vX.Y.Z.zip` from [Releases](../../releases), unzip it and move `Sweeper.app` to `/Applications`.
+
+Release builds are ad-hoc signed, not notarized. The Homebrew cask clears the quarantine flag for you; for a manual download, either right-click the app and choose **Open**, or run:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Sweeper.app
@@ -43,7 +47,7 @@ swift scripts/make-icon.swift
 
 ## Releasing
 
-Push a version tag and the Release workflow tests, bundles and publishes a zip to GitHub Releases:
+Push a version tag and the Release workflow tests, bundles and publishes a zip to GitHub Releases, then updates the cask in [jagadishg/homebrew-tap](https://github.com/jagadishg/homebrew-tap) (needs a `HOMEBREW_TAP_TOKEN` secret with write access to that repo):
 
 ```bash
 git tag v0.1.0 && git push origin v0.1.0
